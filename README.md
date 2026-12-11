@@ -1,34 +1,51 @@
-# Automação de Tarefas com Python
+# Automação de tarefas com Python
 
-Este projeto foi um experimento que fiz durante a Jornada Python da Hashtag Treinamentos para entender, na prática, como funciona a automação de tarefas com `pyautogui`.
+Este projeto foi desenvolvido como exercício durante a Jornada Python, da Hashtag Treinamentos. O objetivo foi praticar a automação de tarefas com a biblioteca PyAutoGUI.
 
-## Como foi o projeto
+## Como funciona
 
-A ideia era automatizar um cadastro de produtos, uma tarefa repetitiva que seria cansativa de fazer manualmente. O script abre o navegador, acessa o sistema, faz o login e, usando o `pandas`, lê uma base de produtos em CSV. Para cada linha da tabela, ele preenche os campos do formulário e envia o cadastro, repetindo o processo até o último produto.
+O script principal, `ScriptCadastro.py`, abre o navegador Brave, acessa o sistema de demonstração do curso e faz login. Em seguida, usa o pandas para ler a base `produtos.csv` e preencher o formulário com os dados de cada produto.
 
 ## Arquivos
 
-- `Projeto Hashtag.py`: script principal com a automação completa
-- `produtos.csv`: base de produtos que será cadastrada
-- `pegar_posicao.py`: auxiliar que mostra a posição do mouse (x e y) na tela, usado para descobrir as coordenadas dos cliques
-- `auxiliar.py`: auxiliar para testar a leitura do CSV com o pandas
+Os arquivos do projeto estão na pasta `Automações de Tarefas e Bots/`:
 
-## Importante saber
+- `ScriptCadastro.py`: script principal, responsável por cadastrar os produtos.
+- `produtos.csv`: base de dados lida pelo script principal.
+- `pegar_posicao.py`: mostra a posição atual do mouse na tela, útil para descobrir as coordenadas dos cliques.
+- `auxiliar.py`: testa a leitura do arquivo CSV com o pandas.
 
-Este script não é uma ferramenta para cadastrar produtos em qualquer site. Ele funciona com cliques em posições fixas da tela (coordenadas x e y), então foi feito para um layout específico, na resolução 1920x1080. Em outro site, ou até no mesmo com outra resolução, as posições mudam e a automação falha.
+## Como executar
 
-Não existe login certo para realizar o acesso ao sistema, portanto o login não precisa ser um em específico.
+O script principal foi preparado para Windows e para uma resolução de tela de 1920 × 1080. Ele também pressupõe que o navegador Brave esteja instalado.
 
-Além disso, tanto o site quanto o banco de dados são fictícios, disponibilizados pelo curso apenas para praticar.
+Instale as dependências com:
 
-Como o `pyautogui` assume o controle do mouse e do teclado, dá pra interromper a automação a qualquer momento levando o mouse até um dos cantos da tela (failsafe do `pyautogui`).
+```bash
+python -m pip install pandas pyautogui
+```
 
-## O que eu pratiquei
+Execute o script a partir da pasta do projeto para que ele encontre `produtos.csv`:
 
-- Automação de mouse e teclado com `pyautogui` (`click`, `write`, `press`, `scroll`)
-- Leitura de bases de dados com `pandas` (`read_csv`, `.loc`, `.index`)
-- Tratamento de campos vazios com `pd.isna`
-- Uso de laço `for` para repetir o fluxo em cada linha da tabela
+```bash
+cd "Automações de Tarefas e Bots"
+python ScriptCadastro.py
+```
+
+## Limitações e cuidados
+
+A automação usa coordenadas fixas do mouse. Por isso, depende do layout do sistema e da resolução de 1920 × 1080. Mudanças no site ou na resolução podem fazer os cliques atingirem posições incorretas.
+
+O script contém credenciais de demonstração para acessar o ambiente usado no curso. Esse ambiente e a base de dados são fictícios e servem apenas para fins de prática.
+
+O PyAutoGUI controla o mouse e o teclado. Para interromper a execução, mova o mouse para um dos cantos da tela, que acionam o mecanismo de segurança da biblioteca.
+
+## O que pratiquei
+
+- Automação do mouse e do teclado com PyAutoGUI (`click`, `write`, `press` e `scroll`).
+- Leitura de dados com pandas (`read_csv`, `.loc` e `.index`).
+- Tratamento de campos vazios com `pd.isna`.
+- Uso de um laço `for` para processar cada linha da tabela.
 
 ## Tecnologias
 
